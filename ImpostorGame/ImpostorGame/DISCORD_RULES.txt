@@ -1,0 +1,29 @@
+🕵️ **IMPOSTOR: HOW TO PLAY**
+
+**Roles**
+🔪 **Impostors (2):** Kill everyone without getting caught.
+🏹 **Detective (1, secret):** Hunt the impostors. Dies in one hit.
+💉 **Medic (1, secret):** Can bring one dead player back.
+😇 **Innocents (everyone else):** Survive and find the impostors.
+
+**How a round works**
+1. **Safe time (10 min):** No PvP. Gear up and team up. Nobody has a role yet.
+2. **Roles are handed out** and the round starts (45 min max).
+3. Impostors win if everyone else dies or time runs out. Everyone else wins when **both** impostors are dead.
+
+**Meetings**
+• Right-click your **nether star** to call an emergency meeting (2 per player).
+• Everyone is moved to the meeting room and frozen. Talk, then vote: click a player's head or press Skip. One vote each. The most votes gets ejected, a tie means nobody.
+• You can't call a meeting while an impostor is attacking you.
+
+**Abilities**
+• **Impostors:** turn invisible (armor still shows), blind a player, or get a speed boost (1.5 min, 5 min cooldown).
+• **Detective:** bow with 3 arrows. A shot player's role shows to anyone near them 3 minutes later, for 15 seconds. Innocents: stay near people. Impostors: hide.
+• **Medic:** revive one killed player (not ejected ones). It takes 3 minutes standing still. Everyone sees a bar saying a revive is happening, but only impostors can find where.
+• **Hero:** a revived player becomes the Hero, with a powerful sword and armor, who can find the impostors and only hurt them. Once a Hero exists, no more meetings.
+
+**Chat and death**
+• Text chat only works during meetings. Voice chat is proximity-only: just nearby players hear you.
+• Deaths show only "NAME died", with no cause. Items disappear.
+• Dead players are spectators. They can't talk to the living, only to each other.
+• Leaving the game counts as dead.
