@@ -1,0 +1,21 @@
+name: ImpostorGame
+version: 1.0.0
+main: com.impostor.ImpostorPlugin
+api-version: '1.21'
+description: Impostor / detective / medic social deduction game.
+softdepend: [voicechat]
+commands:
+  game:
+    description: Control the Impostor game.
+    usage: /game <start|stop|addseat|clearseats|seats|setlobby|setborder|clearborder|forcerole|status>
+    permission: impostor.admin
+  vote:
+    description: Call an emergency meeting, or reopen the vote menu.
+    usage: /vote
+  quests:
+    description: Show the shared quest progress.
+    usage: /quests
+permissions:
+  impostor.admin:
+    description: Allows controlling the Impostor game.
+    default: op

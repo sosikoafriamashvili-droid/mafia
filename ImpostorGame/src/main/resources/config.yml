@@ -1,0 +1,61 @@
+# ImpostorGame configuration. All times are in seconds.
+# Change a value, then restart the server (or reload the plugin).
+
+min-players: 6              # /game start refuses below this (test mode ignores it)
+impostors: 2
+medic-min-players: 6        # the medic role only appears with at least this many players
+clear-inventory-on-start: false   # true = wipe everyone's inventory when a game starts
+chat-in-safe-phase: true    # text chat allowed during the safe phase
+innocents-can-hurt-innocents: true
+
+safe-phase-seconds: 600     # 10 minutes
+
+# The five shared quests: anyone's progress counts for everyone. Finish all of them and the innocents win.
+quests:
+  hoes: 5          # craft diamond hoes
+  zombies: 65      # zombies, husks, drowned, zombie villagers
+  skeletons: 50    # skeletons and strays
+  spiders: 45      # spiders and cave spiders
+  obsidian: 64     # obsidian mined with a tool that makes it drop (placed obsidian doesn't count)
+
+# Commands blocked during a game (so nobody can whisper around the chat lock).
+blocked-commands: [msg, tell, w, whisper, me, say, tm, teammsg, r, reply, t]
+
+meeting:
+  per-player: 2             # emergency meetings each player can call
+  discussion-seconds: 120
+  voting-seconds: 60
+  result-seconds: 6
+  cooldown-seconds: 60      # minimum gap between two meetings
+  seat-y-offset: -0.5       # if players float above / sink into chairs, change this
+  reveal-caller: false      # true = announce who called the meeting
+
+combat:
+  weapon-cooldown-seconds: 300   # after one hit, the impostor's mace/axe is unusable for this long
+  impostor-weapon-only: true     # impostors can only hurt people with their mace/axe (no other weapons, bows, fists)
+  attack-lock-seconds: 10   # after an impostor hits/blinds you, you can't call a meeting for this long
+
+impostor:
+  invisibility:
+    duration: 30
+    cooldown: 300           # 5 minutes
+  blind:
+    duration: 8
+    cooldown: 300           # 5 minutes
+    range: 4.5
+  speed:
+    duration: 90            # 1.5 minutes
+    cooldown: 300           # 5 minutes
+    amplifier: 1            # 1 = Speed II
+
+detective:
+  arrows: 3
+  mark-delay-seconds: 180   # 3 minutes until the role is shown
+  reveal-seconds: 15
+  reveal-radius: 15.0       # only players this close can see the role
+  feedback: true            # tell the detective how many players saw the reveal
+
+medic:
+  revive-seconds: 180       # 3 minutes standing still
+  move-tolerance: 1.5       # blocks the medic may drift before the revive is cancelled
+  retry-cooldown-seconds: 20
