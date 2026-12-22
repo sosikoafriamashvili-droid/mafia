@@ -12,6 +12,9 @@ commands:
   vote:
     description: Call an emergency meeting, or reopen the vote menu.
     usage: /vote
+  quests:
+    description: Show the shared quest progress.
+    usage: /quests
 permissions:
   impostor.admin:
     description: Allows controlling the Impostor game.

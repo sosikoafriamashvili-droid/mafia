@@ -61,25 +61,20 @@ public class Settings {
         return b("chat-in-safe-phase", true);
     }
 
-    public GameManager.Winner timeoutWinner() {
-        String s = c().getString("timeout-winner", "impostors");
-        return "innocents".equalsIgnoreCase(s) ? GameManager.Winner.INNOCENTS : GameManager.Winner.IMPOSTORS;
-    }
-
     public boolean innocentFriendlyFire() {
         return b("innocents-can-hurt-innocents", true);
     }
 
     public int safeSeconds() {
-        return i("safe-phase-seconds", 600, 15);
-    }
-
-    public int roundSeconds() {
-        return i("round-seconds", 2700, 900);
+        return i("safe-phase-seconds", 120, 15);
     }
 
     public List<String> blockedCommands() {
         return c().getStringList("blocked-commands");
+    }
+
+    public int questGoal(String key, int def, int testVal) {
+        return test ? testVal : c().getInt("quests." + key, def);
     }
 
     // Meetings
@@ -112,8 +107,12 @@ public class Settings {
     }
 
     // Combat
-    public double impostorDamage() {
-        return d("combat.impostor-damage", 7.0);
+    public int weaponCooldown() {
+        return i("combat.weapon-cooldown-seconds", 180, 20);
+    }
+
+    public boolean impostorWeaponOnly() {
+        return b("combat.impostor-weapon-only", true);
     }
 
     public int attackLockSeconds() {
@@ -126,7 +125,7 @@ public class Settings {
     }
 
     public int invisCooldown() {
-        return i("impostor.invisibility.cooldown", 60, 10);
+        return i("impostor.invisibility.cooldown", 300, 10);
     }
 
     public int blindDuration() {
@@ -134,7 +133,7 @@ public class Settings {
     }
 
     public int blindCooldown() {
-        return i("impostor.blind.cooldown", 30, 5);
+        return i("impostor.blind.cooldown", 300, 5);
     }
 
     public double blindRange() {

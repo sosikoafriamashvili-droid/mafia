@@ -37,10 +37,12 @@ public class GameManager {
     public boolean heroActive = false;
     public final MeetingManager meeting;
     public final AbilityManager abilities;
+    public final QuestManager quests;
 
     private int safeLeft;
-    private int roundLeft;
     private long lastMeetingEnd = 0;
+    private int weaponCounter = 0;
+    private boolean maceFirst = true;
     private BukkitTask ticker;
     private BossBar timerBar;
 
@@ -52,6 +54,7 @@ public class GameManager {
         this.plugin = plugin;
         this.meeting = new MeetingManager(plugin, this);
         this.abilities = new AbilityManager(plugin, this);
+        this.quests = new QuestManager(plugin, this);
     }
 
     // ------------------------------------------------------------------ helpers
@@ -186,18 +189,7 @@ public class GameManager {
                 }
                 if (safeLeft <= 0) beginRound();
             }
-            case ACTIVE -> {
-                roundLeft--;
-                if (timerBar != null) {
-                    timerBar.progress(clamp(roundLeft / (float) plugin.settings.roundSeconds()));
-                    timerBar.name(Component.text("Round: " + fmt(roundLeft), NamedTextColor.RED));
-                }
-                abilities.secondTick();
-                if (state == GameState.ACTIVE && roundLeft <= 0) {
-                    Bukkit.broadcast(Component.text("Time is up!", NamedTextColor.YELLOW));
-                    end(plugin.settings.timeoutWinner());
-                }
-            }
+            case ACTIVE -> abilities.secondTick();
             case MEETING -> meeting.tick();
             default -> {
             }
@@ -210,9 +202,13 @@ public class GameManager {
 
     private void beginRound() {
         assignRoles();
+        weaponCounter = 0;
+        maceFirst = Math.random() < 0.5;
         state = GameState.ACTIVE;
-        roundLeft = plugin.settings.roundSeconds();
-        if (timerBar != null) timerBar.color(BossBar.Color.RED);
+        quests.reset();
+        quests.showSidebar();
+        if (timerBar != null) timerBar.color(BossBar.Color.BLUE);
+        updateTimerBar();
         List<String> impostorNames = new ArrayList<>();
         for (PlayerData d : data.values()) {
             if (d.role == Role.IMPOSTOR) impostorNames.add(d.name);
@@ -226,7 +222,7 @@ public class GameManager {
                 p.sendMessage(Component.text("Impostors: " + String.join(", ", impostorNames), NamedTextColor.RED));
             }
         }
-        Bukkit.broadcast(Component.text("The round has begun! Chat is now locked except during meetings.", NamedTextColor.RED));
+        Bukkit.broadcast(Component.text("The round has begun! Complete all 5 quests together to win. Chat is locked except during meetings.", NamedTextColor.RED));
     }
 
     private void assignRoles() {
@@ -262,7 +258,8 @@ public class GameManager {
         if (!heroActive && d.meetingsLeft > 0) give(p, Items.meetingStar(d.meetingsLeft));
         switch (d.role) {
             case IMPOSTOR -> {
-                give(p, Items.knife());
+                boolean mace = (weaponCounter++ % 2 == 0) == maceFirst;
+                give(p, mace ? Items.mace() : Items.axe());
                 give(p, Items.invisibility());
                 give(p, Items.blind());
                 give(p, Items.speed());
@@ -365,6 +362,13 @@ public class GameManager {
         Bukkit.broadcast(Component.text("The meeting has ended. Chat is locked again.", NamedTextColor.GRAY));
     }
 
+    /** During the round the top bar shows overall quest progress. */
+    public void updateTimerBar() {
+        if (timerBar == null || (state != GameState.ACTIVE && state != GameState.MEETING)) return;
+        timerBar.progress(clamp(quests.fraction()));
+        timerBar.name(Component.text("Quests: " + quests.doneCount() + "/" + quests.total() + " complete", NamedTextColor.AQUA));
+    }
+
     public void hideTimerBar() {
         if (timerBar == null) return;
         for (Player p : Bukkit.getOnlinePlayers()) p.hideBossBar(timerBar);
@@ -420,6 +424,10 @@ public class GameManager {
     // ------------------------------------------------------------------ end
 
     public void end(Winner w) {
+        end(w, null);
+    }
+
+    public void end(Winner w, String reason) {
         if (state == GameState.IDLE) return;
         if (ticker != null) {
             ticker.cancel();
@@ -427,12 +435,13 @@ public class GameManager {
         }
         meeting.cleanup(false);
         abilities.cleanup();
+        quests.hideSidebar();
         if (timerBar != null) {
             for (Player p : Bukkit.getOnlinePlayers()) p.hideBossBar(timerBar);
             timerBar = null;
         }
         if (w == Winner.INNOCENTS) {
-            Bukkit.broadcast(Component.text("INNOCENTS WIN! Both impostors are dead.", NamedTextColor.GREEN, TextDecoration.BOLD));
+            Bukkit.broadcast(Component.text("INNOCENTS WIN! " + (reason != null ? reason : "Both impostors are dead."), NamedTextColor.GREEN, TextDecoration.BOLD));
         } else if (w == Winner.IMPOSTORS) {
             Bukkit.broadcast(Component.text("IMPOSTORS WIN!", NamedTextColor.RED, TextDecoration.BOLD));
         } else {
@@ -544,6 +553,9 @@ public class GameManager {
         List<String> lines = new ArrayList<>();
         lines.add("State: " + state + (plugin.settings.test ? " (test mode)" : ""));
         lines.add("Seats set: " + plugin.arena.seats.size() + ", lobby set: " + (plugin.arena.lobby != null));
+        if (state == GameState.ACTIVE || state == GameState.MEETING) {
+            lines.addAll(quests.summaryLines());
+        }
         if (state != GameState.IDLE) {
             for (PlayerData d : data.values()) {
                 lines.add(" - " + d.name + ": " + d.role.display + (d.alive ? "" : " (dead)"));

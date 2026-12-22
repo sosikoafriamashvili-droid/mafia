@@ -6,11 +6,17 @@ impostors: 2
 medic-min-players: 6        # the medic role only appears with at least this many players
 clear-inventory-on-start: false   # true = wipe everyone's inventory when a game starts
 chat-in-safe-phase: true    # text chat allowed during the safe phase
-timeout-winner: impostors   # who wins if the round timer runs out: impostors or innocents
 innocents-can-hurt-innocents: true
 
-safe-phase-seconds: 600     # 10 minutes
-round-seconds: 2700         # 45 minutes
+safe-phase-seconds: 120     # 2 minutes
+
+# The five shared quests: anyone's progress counts for everyone. Finish all of them and the innocents win.
+quests:
+  hoes: 5          # craft diamond hoes
+  zombies: 65      # zombies, husks, drowned, zombie villagers
+  skeletons: 50    # skeletons and strays
+  spiders: 45      # spiders and cave spiders
+  obsidian: 64     # obsidian mined with a tool that makes it drop (placed obsidian doesn't count)
 
 # Commands blocked during a game (so nobody can whisper around the chat lock).
 blocked-commands: [msg, tell, w, whisper, me, say, tm, teammsg, r, reply, t]
@@ -25,16 +31,17 @@ meeting:
   reveal-caller: false      # true = announce who called the meeting
 
 combat:
-  impostor-damage: 7.0      # damage per impostor hit on normal players (detective always dies in one hit)
+  weapon-cooldown-seconds: 180   # after one hit, the impostor's mace/axe is unusable for this long
+  impostor-weapon-only: true     # impostors can only hurt people with their mace/axe (no other weapons, bows, fists)
   attack-lock-seconds: 10   # after an impostor hits/blinds you, you can't call a meeting for this long
 
 impostor:
   invisibility:
     duration: 30
-    cooldown: 60
+    cooldown: 300           # 5 minutes
   blind:
     duration: 8
-    cooldown: 30
+    cooldown: 300           # 5 minutes
     range: 4.5
   speed:
     duration: 90            # 1.5 minutes

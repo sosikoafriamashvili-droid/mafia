@@ -24,11 +24,13 @@ public class ImpostorPlugin extends JavaPlugin {
 
         getServer().getPluginManager().registerEvents(new GameListener(this), this);
         getServer().getPluginManager().registerEvents(new ChatListener(this), this);
+        getServer().getPluginManager().registerEvents(new QuestListener(this), this);
 
         GameCommand gameCommand = new GameCommand(this);
         getCommand("game").setExecutor(gameCommand);
         getCommand("game").setTabCompleter(gameCommand);
         getCommand("vote").setExecutor(new VoteCommand(this));
+        getCommand("quests").setExecutor(new QuestCommand(this));
         getLogger().info("ImpostorGame enabled.");
     }
 

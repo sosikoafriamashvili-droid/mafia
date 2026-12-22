@@ -66,6 +66,7 @@ public class MeetingManager {
             d.meetingReturn = p.getLocation().clone();
             Location seat = pool.get(i++);
             p.closeInventory();
+            game.abilities.clearEffects(p);
             p.teleport(seat);
             Location standLoc = seat.clone().add(0, yOff, 0);
             ArmorStand stand = seat.getWorld().spawn(standLoc, ArmorStand.class, as -> {

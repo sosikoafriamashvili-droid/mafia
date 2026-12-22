@@ -7,9 +7,14 @@
 😇 **Innocents (everyone else):** Survive and find the impostors.
 
 **How a round works**
-1. **Safe time (10 min):** No PvP. Gear up and team up. Nobody has a role yet.
-2. **Roles are handed out** and the round starts (45 min max).
-3. Impostors win if everyone else dies or time runs out. Everyone else wins when **both** impostors are dead.
+1. **Safe time (2 min):** No PvP. Gear up and team up. Nobody has a role yet.
+2. **Roles are handed out** and the round starts. There is no time limit.
+3. **Innocents win** if both impostors die, or if the team finishes all 5 quests.
+4. **Impostors win** if every innocent, the detective and the medic are dead.
+
+**Quests (shared by everyone)**
+Craft 5 diamond hoes • Kill 65 zombies • Kill 50 skeletons • Kill 45 spiders • Mine 64 obsidian.
+Anyone's progress counts for the whole team (impostors too). Quests count after the safe time. Watch the sidebar or use /quests.
 
 **Meetings**
 • Right-click your **nether star** to call an emergency meeting (2 per player).
@@ -17,7 +22,7 @@
 • You can't call a meeting while an impostor is attacking you.
 
 **Abilities**
-• **Impostors:** turn invisible (armor still shows), blind a player, or get a speed boost (1.5 min, 5 min cooldown).
+• **Impostors:** turn invisible (armor still shows), blind a player, or get a speed boost (1.5 min). Every ability has a 5 minute cooldown.
 • **Detective:** bow with 3 arrows. A shot player's role shows to anyone near them 3 minutes later, for 15 seconds. Innocents: stay near people. Impostors: hide.
 • **Medic:** revive one killed player (not ejected ones). It takes 3 minutes standing still. Everyone sees a bar saying a revive is happening, but only impostors can find where.
 • **Hero:** a revived player becomes the Hero, with a powerful sword and armor, who can find the impostors and only hurt them. Once a Hero exists, no more meetings.

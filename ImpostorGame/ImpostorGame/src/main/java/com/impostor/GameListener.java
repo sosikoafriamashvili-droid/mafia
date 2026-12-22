@@ -93,11 +93,30 @@ public class GameListener implements Listener {
                 e.setCancelled(true);
                 return;
             }
+            boolean melee = e.getDamager() instanceof Player;
+            String held = melee ? Items.id(attacker.getInventory().getItemInMainHand()) : null;
+            boolean special = "mace".equals(held) || "axe".equals(held);
+            if (plugin.settings.impostorWeaponOnly() && !special) {
+                e.setCancelled(true);
+                attacker.sendActionBar(Component.text("Only your mace or axe can hurt people.", NamedTextColor.RED));
+                return;
+            }
+            if (special) {
+                long now = System.currentTimeMillis();
+                Long until = ad.cooldowns.get("weapon");
+                if (until != null && until > now) {
+                    e.setCancelled(true);
+                    attacker.sendActionBar(Component.text("Your weapon is recharging: "
+                            + GameManager.fmt((int) ((until - now + 999) / 1000)), NamedTextColor.RED));
+                    return;
+                }
+                ad.cooldowns.put("weapon", now + plugin.settings.weaponCooldown() * 1000L);
+                attacker.sendActionBar(Component.text("Hit! Your weapon recharges in "
+                        + GameManager.fmt(plugin.settings.weaponCooldown()) + ".", NamedTextColor.GRAY));
+            }
             g.abilities.onImpostorHit(attacker, victim);
             if (vd.role == Role.DETECTIVE) {
                 e.setDamage(1000.0);
-            } else if (e.getDamager() instanceof Player) {
-                e.setDamage(plugin.settings.impostorDamage());
             }
             return;
         }

@@ -123,6 +123,14 @@ public class AbilityManager {
         lockAttacked(victim);
     }
 
+    /** Removes vanish / blind / speed (used when a meeting starts). Cooldowns keep running. */
+    public void clearEffects(Player p) {
+        p.removePotionEffect(PotionEffectType.INVISIBILITY);
+        p.removePotionEffect(PotionEffectType.BLINDNESS);
+        p.removePotionEffect(PotionEffectType.SPEED);
+        if (invisNames.remove(p.getName())) team().removeEntry(p.getName());
+    }
+
     // ------------------------------------------------------------------ impostor abilities
 
     public void useInvisibility(Player p) {

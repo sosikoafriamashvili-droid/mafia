@@ -40,7 +40,7 @@ needs only 1 player, and turns off win checks so you can try every feature. Use 
 Stop with `/game stop`. You need at least 2 accounts to test fights.
 
 ## 4. Playing
-`/game start` starts a real game: 10 min safe phase (no PvP, chat open), then roles, then a 45 min round.
+`/game start` starts a real game: 2 min safe phase (no PvP, chat open), then roles. There is no round timer: the game ends when the quests are all done (innocents win), both impostors are dead (innocents win), or every non-impostor is dead (impostors win).
 Players call meetings with the nether star or `/vote`. Everything is tunable in `config.yml`.
 
 ## Things to know
@@ -50,7 +50,7 @@ Players call meetings with the nether star or `/vote`. Everything is tunable in 
 * The medic's glow is replaced by: a **tracker compass + action-bar distance/direction** and a **particle column**
   that only impostors receive. (A true through-walls glow for impostors only needs a packet library.)
 * Totems of undying are not handled specially.
-* If the round timer runs out, `timeout-winner` decides (default: impostors).
+* Quests: shared by everyone, shown in the sidebar and with `/quests`; counting starts after the safe phase.
 
 ## No Java on your PC? Let GitHub build the jar for you
 1. Make a free account on github.com and create a new empty repository.

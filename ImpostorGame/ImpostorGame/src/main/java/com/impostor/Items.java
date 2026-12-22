@@ -94,9 +94,18 @@ public final class Items {
 
     // ---- Impostor ----
 
-    public static ItemStack knife() {
-        return unbreakable(make(Material.IRON_SWORD, 1, "knife", c("Knife", NamedTextColor.RED),
-                "Your weapon. One hit kills the detective."));
+    public static ItemStack mace() {
+        ItemStack it = make(Material.MACE, 1, "mace", c("Impostor Mace", NamedTextColor.RED),
+                "Smash down on someone from above.", "Recharges for 3 minutes after one hit.");
+        it.addUnsafeEnchantment(Enchantment.DENSITY, 10);
+        return unbreakable(it);
+    }
+
+    public static ItemStack axe() {
+        ItemStack it = make(Material.NETHERITE_AXE, 1, "axe", c("Impostor Axe", NamedTextColor.RED),
+                "Your weapon.", "Recharges for 3 minutes after one hit.");
+        it.addUnsafeEnchantment(Enchantment.SHARPNESS, 10);
+        return unbreakable(it);
     }
 
     public static ItemStack invisibility() {
